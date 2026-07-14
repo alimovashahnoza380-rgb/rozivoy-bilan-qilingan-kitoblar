@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Sevimli Kitoblarim</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .no-books { text-align: center; color: #777; font-size: 18px; padding: 20px; }
+        a { color: #007bff; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Sevimli Kitoblar Ro'yxati</h1>
+        
+        {% if kitoblar %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kitob nomi</th>
+                        <th>Muallif</th>
+                        <th>Chop etilgan yili</th>
+                        <th>Sahifalar soni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for kitob in kitoblar %}
+                        <tr>
+                            <!-- Ismini bosganda detail sahifasiga o'tadi -->
+                            <td><a href="{% url 'kitob_batafsil' kitob.pk %}">{{ kitob.nomi }}</a></td>
+                            <td>{{ kitob.muallifi }}</td>
+                            <td>{{ kitob.chop_etilgan_yili }}-yil</td>
+                            <td>{{ kitob.sahifalar_soni }} ta</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-books">Hozircha kitoblar yo'q.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

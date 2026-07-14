@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ kitob.nomi }} - Batafsil</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; padding: 20px; }
+        .card { max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #007bff; margin-top: 0; }
+        p { font-size: 16px; color: #555; line-height: 1.6; }
+        .back-link { display: inline-block; margin-top: 20px; color: #6c757d; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>📘 {{ kitob.nomi }}</h2>
+        <hr>
+        <p><strong>Muallif:</strong> {{ kitob.muallifi }}</p>
+        <p><strong>Chop etilgan yil:</strong> {{ kitob.chop_etilgan_yili }}-yil</p>
+        <p><strong>Sahifalar soni:</strong> {{ kitob.sahifalar_soni }} ta sahifa</p>
+        
+        <a href="{% url 'kitoblar_royxati' %}" class="back-link">← Ro'yxatga qaytish</a>
+    </div>
+</body>
+</html>
